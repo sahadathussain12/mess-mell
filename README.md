@@ -12,7 +12,7 @@ A meal accounting web app for messes (shared student housing). The manager creat
 - 🛒 Bazar (grocery) expense tracking
 - 🧮 Automatic meal rate = total bazar ÷ total meals
 - 💰 Per-member cost and balance (deposit − cost)
-- 🔐 Login/signup, manager-only add/edit/delete, toast notifications
+- 🔐 Login/signup + Google login, manager-only add/edit/delete, toast notifications
 - 📱 Fully responsive design
 
 ## 🛠️ Tech Stack
@@ -30,6 +30,7 @@ Create a `.env.local` file (see `.env.example`):
 
 ```
 NEXT_PUBLIC_BACKEND_API=http://localhost:5000
+NEXT_PUBLIC_GOOGLE_CLIENT_ID=your-google-client-id.apps.googleusercontent.com
 ```
 
 ## 💻 VS Code e nijer moto change korte chaile
@@ -45,6 +46,21 @@ Local run: `npm install` → `.env.local` e `NEXT_PUBLIC_BACKEND_API=http://loca
 ## 🚀 Vercel Deploy
 
 Vercel > Add New > Project > Import `sahadathussain12/mess-mell` > Environment Variable: `NEXT_PUBLIC_BACKEND_API` = server er live URL > Deploy.
+
+
+## 🔐 Google Login Setup
+
+1. [Google Cloud Console](https://console.cloud.google.com/apis/credentials) e jao → project select/banao
+2. **APIs & Services → OAuth consent screen** setup koro (External, app name: Mess Meal, tomar email)
+3. **Credentials → Create Credentials → OAuth client ID → Web application**
+4. **Authorized JavaScript origins** e ei 2 ta dao:
+   - `https://mess-mell.vercel.app`
+   - `http://localhost:3000`
+5. Create korle **Client ID** pabe (`...apps.googleusercontent.com`) — eta public ID, secret na
+6. Vercel e env bosao (same Client ID 2 jaygay):
+   - Client project `mess-mell`: `NEXT_PUBLIC_GOOGLE_CLIENT_ID` = Client ID
+   - Server project `mess-mell-server`: `GOOGLE_CLIENT_ID` = Client ID
+7. 2 ta project ei **Redeploy** dao. Local e client er `.env.local` ar server er `.env` teo same vabe bosao.
 
 ---
 
