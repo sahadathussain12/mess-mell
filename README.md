@@ -32,6 +32,20 @@ Create a `.env.local` file (see `.env.example`):
 NEXT_PUBLIC_BACKEND_API=http://localhost:5000
 ```
 
+## 💻 VS Code e nijer moto change korte chaile
+
+- `src/app/page.tsx` — Dashboard (mess create/join, hisab)
+- `src/app/members|meals|expenses/page.tsx` — prottek page
+- `src/lib/members.ts`, `meals.ts`, `bazer.ts`, `mess.ts`, `auth.ts` — API call
+- `src/lib/calculate.ts` — meal rate / balance hisab
+- Color change: page gulay `teal`/`emerald` class, `src/app/layout.tsx` header
+
+Local run: `npm install` → `.env.local` e `NEXT_PUBLIC_BACKEND_API=http://localhost:5000` → `npm run dev`
+
+## 🚀 Vercel Deploy
+
+Vercel > Add New > Project > Import `sahadathussain12/mess-mell` > Environment Variable: `NEXT_PUBLIC_BACKEND_API` = server er live URL > Deploy.
+
 ---
 
 Built by [Sahadat Hussain](https://github.com/sahadathussain12) — MERN Stack Developer
