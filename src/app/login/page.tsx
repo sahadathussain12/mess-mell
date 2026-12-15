@@ -1,0 +1,35 @@
+"use client";
+import { useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { toast } from "react-toastify";
+import { login } from "../../lib/auth";
+
+export default function Page() {
+  const router = useRouter();
+  
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const input = "border border-teal-200 rounded-lg px-3 py-2 w-full bg-white mb-3";
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    try {
+      await login(email, password);
+      toast.success("Login hoyeche! 🎉");
+      router.push("/");
+    } catch (err: any) { toast.error(err.message); }
+  }
+  return (
+    <form onSubmit={submit} className="bg-white rounded-2xl shadow-md ring-1 ring-teal-100 p-6 max-w-md mx-auto mt-6">
+      <h1 className="text-2xl font-bold mb-4 text-center">🍚 Login Koro</h1>
+      
+      <input className={input} type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+      <input className={input} type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+      <button className="bg-teal-700 text-white px-4 py-2 rounded-lg font-semibold w-full">Login Koro</button>
+      <p className="text-center text-sm mt-4">
+        Account nai? 
+        <Link href="signup" className="text-teal-700 font-semibold underline">Account khulo</Link>
+      </p>
+    </form>
+  );
+}

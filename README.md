@@ -12,12 +12,12 @@ A meal accounting web app for messes (shared student housing). The manager creat
 - 🛒 Bazar (grocery) expense tracking
 - 🧮 Automatic meal rate = total bazar ÷ total meals
 - 💰 Per-member cost and balance (deposit − cost)
-- 🔐 Login with Better Auth, manager-only add/edit/delete
+- 🔐 Login/signup, manager-only add/edit/delete, toast notifications
 - 📱 Fully responsive design
 
 ## 🛠️ Tech Stack
 
-Next.js · TypeScript · React · Tailwind CSS · Node.js · Express.js · MongoDB · Better Auth
+Next.js · TypeScript · React · Tailwind CSS · Node.js · Express.js · MongoDB · React Toastify
 
 ## 🚀 Run Locally
 
@@ -26,7 +26,11 @@ npm install
 npm run dev
 ```
 
-Create a `.env.local` file with `NEXT_PUBLIC_BACKEND_API` pointing to the server before running.
+Create a `.env.local` file (see `.env.example`):
+
+```
+NEXT_PUBLIC_BACKEND_API=http://localhost:5000
+```
 
 ---
 
